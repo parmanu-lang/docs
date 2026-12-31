@@ -58,6 +58,10 @@ try {
           p.title,
         );
         assert(await page.locator("article h1").count());
+        if (p.id === "ownership" && version === "main") {
+          assert.equal(await page.locator("#arrays-and-slices").count(), 1);
+          assert.equal(await page.locator("#range-bounds").count(), 1);
+        }
         if (p.id === "library") {
           const content = await page.innerText("article");
           assert.equal(content.includes("text.byte_len"), version === "main");

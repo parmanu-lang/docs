@@ -59,6 +59,7 @@ try {
         );
         assert(await page.locator("article h1").count());
         if (p.id === "ownership" && version === "main") {
+          assert.equal(await page.locator("#conditional-branches").count(), 1);
           assert.equal(await page.locator("#arrays-and-slices").count(), 1);
           assert.equal(await page.locator("#range-bounds").count(), 1);
         }

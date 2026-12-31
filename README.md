@@ -18,4 +18,6 @@ Set BROWSER to chrome to test in Google Chrome. Serve dist with a static HTTP se
 
 ## Publishing
 
+The example API page reads the documented billing.total function from each edition of examples/shop. Its extractor handles that tutorial signature, parameters, result and optional deprecation guidance. It is scoped to this example.
+
 Run `npm run publish:pages` to build, test and copy the site to docs/. Review and commit the updated files with the source changes. GitHub Pages serves docs/ from main after each push. Hash routes preserve deep links on static hosting. Keep the version selector, data filenames and browser tests in sync when adding editions. Use the Deprecated label for superseded workflows and distinguish language design from compiler support.

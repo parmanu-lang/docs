@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { build } from "esbuild";
 import { marked } from "marked";
+import { billingGuide } from "./api.mjs";
 
 const versions = {
   main: "6befba099aaecf58c6672234ef4da585e77fceed",
@@ -16,6 +17,7 @@ const pages = {
   packages: "Packages",
   style: "Code style",
   documentation: "ParmanuDoc",
+  api: "Example API reference",
   status: "Feature support",
   bootstrap: "Bootstrapping",
   compiler: "Compiler design",
@@ -33,7 +35,9 @@ for (const [version, ref] of Object.entries(versions)) {
   const hello = read("examples/hello.pr");
   const fence = "```";
   const dev = version === "main";
+  const invoice = "examples/shop/services/billing/invoice.pr";
   const guides = {
+    api: billingGuide(read(invoice)),
     quickstart: `# Quickstart
 
 Write your first Parmanu program and compile it to a native executable.
@@ -111,7 +115,13 @@ The comment above add describes its result. See [ParmanuDoc](${link("documentati
       id,
       title,
       html,
-      source: root + (guides[id] ? "examples/hello.pr" : "docs/" + id + ".md"),
+      source:
+        root +
+        (id === "api"
+          ? invoice
+          : guides[id]
+            ? "examples/hello.pr"
+            : "docs/" + id + ".md"),
     });
   }
   writeFileSync("dist/" + version + ".json", JSON.stringify(data));

@@ -133,7 +133,7 @@ class Docs {
   current = signal(null);
   headings = signal([]);
   error = signal(false);
-  groups = { 0: "Get started", 3: "The language", 6: "Guides", 8: "Internals" };
+  groups = { 0: "Get started", 3: "The language", 6: "Guides", 9: "Internals" };
   index = 0;
   open = false;
   q = "";

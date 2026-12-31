@@ -2,6 +2,15 @@ import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { billingGuide } from "./api.mjs";
+
+const sample =
+  "/**\n * Sum.\n * @param price Input.\n * @return Result.\n * @deprecated Use sum instead.\n */\npub fn total(int price) -> int {";
+assert.match(billingGuide(sample), /Deprecated.*Use sum instead/);
+assert.throws(
+  () => billingGuide(sample.replace("@param", "@missing")),
+  /Missing parameter/,
+);
 
 const server = createServer((req, res) => {
   const file = req.url === "/" ? "index.html" : req.url.slice(1);
@@ -49,6 +58,10 @@ try {
           p.title,
         );
         assert(await page.locator("article h1").count());
+        if (p.id === "api") {
+          assert.equal(await page.locator("article tbody tr").count(), 2);
+          assert.match(await page.innerText("article"), /Total with fees/);
+        }
       }
     }
     await page.fill("input", "Quickstart");
@@ -67,7 +80,7 @@ try {
     await page.waitForSelector(".notice");
     assert.equal(await page.inputValue("select"), "v0.1.0-dev");
     console.log(
-      "Passed 22 pages, search, version switching, mobile navigation and deep links",
+      "Passed 24 pages, search, version switching, mobile navigation and deep links",
     );
   } finally {
     await browser.close();

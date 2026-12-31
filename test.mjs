@@ -1,0 +1,77 @@
+import { chromium } from "playwright-core";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+
+const server = createServer((req, res) => {
+  const file = req.url === "/" ? "index.html" : req.url.slice(1);
+  if (
+    !/^(index.html|app.js|style.css|main.json|v0\.1\.0-dev.json)$/.test(file)
+  ) {
+    res.writeHead(404).end();
+    return;
+  }
+  res.setHeader(
+    "Content-Type",
+    file.endsWith("js")
+      ? "text/javascript"
+      : file.endsWith("css")
+        ? "text/css"
+        : file.endsWith("html")
+          ? "text/html"
+          : "application/json",
+  );
+  res.end(readFileSync("dist/" + file));
+});
+server.listen(0, "127.0.0.1");
+try {
+  const browser = await chromium.launch({
+    channel: process.env.BROWSER || "msedge",
+  });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(6000);
+    page.on("pageerror", (err) => console.error(err.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") console.error(m.text().slice(0, 200));
+    });
+    const url =
+      process.env.SITE || "http://127.0.0.1:" + server.address().port + "/";
+    await page.goto(url);
+    await page.waitForSelector("article pre button");
+    for (const version of ["main", "v0.1.0-dev"]) {
+      await page.selectOption("select", version);
+      await page.waitForSelector('nav a[href="#/' + version + '/quickstart"]');
+      for (const p of JSON.parse(readFileSync("dist/" + version + ".json"))) {
+        await page.click('nav a[href="#/' + version + "/" + p.id + '"]');
+        await page.waitForFunction(
+          (title) => document.title.startsWith(title + " ·"),
+          p.title,
+        );
+        assert(await page.locator("article h1").count());
+      }
+    }
+    await page.fill("input", "Quickstart");
+    await page.click(".results a");
+    await page.waitForSelector("article pre button");
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.click(".mobile");
+    await page.click('nav a[href$="/install"]');
+    await page.waitForSelector(".notice");
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.reload();
+    await page.waitForSelector(".notice");
+    assert.equal(await page.inputValue("select"), "v0.1.0-dev");
+    console.log(
+      "Passed 22 pages, search, version switching, mobile navigation and deep links",
+    );
+  } finally {
+    await browser.close();
+  }
+} finally {
+  server.close();
+}

@@ -6,7 +6,7 @@ import { billingGuide } from "./api.mjs";
 import { libraryGuide } from "./library.mjs";
 
 const versions = {
-  main: "a879986d8c46799b7a1011e9c2da43d7fccb5872",
+  main: "e66941635bf20cf0d785d806c8053ff3f982c6c6",
   "v0.1.0-dev": "v0.1.0-dev",
 };
 const pages = {

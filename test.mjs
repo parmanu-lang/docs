@@ -62,6 +62,25 @@ try {
           assert.equal(await page.locator("#conditional-branches").count(), 1);
           assert.equal(await page.locator("#arrays-and-slices").count(), 1);
           assert.equal(await page.locator("#range-bounds").count(), 1);
+          for (const id of [
+            "owned-object-fields",
+            "partial-moves",
+            "conditional-moves",
+            "returning-an-owned-field-by-reference",
+          ]) {
+            assert.equal(await page.locator("#" + id).count(), 1);
+          }
+          for (const example of [
+            "field_returns",
+            "owned_fields",
+            "partial_moves",
+            "conditional_moves",
+          ]) {
+            const link = page.locator(
+              'article a[href$="/examples/' + example + '.pr"]',
+            );
+            assert.equal(await link.count(), 1);
+          }
         }
         if (p.id === "library") {
           const content = await page.innerText("article");

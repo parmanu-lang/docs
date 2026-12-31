@@ -5,7 +5,7 @@ import { marked } from "marked";
 import { billingGuide } from "./api.mjs";
 
 const versions = {
-  main: "6befba099aaecf58c6672234ef4da585e77fceed",
+  main: "924a990a31a249ada93e6b6c4bbdd32c819e8f6f",
   "v0.1.0-dev": "v0.1.0-dev",
 };
 const pages = {
@@ -37,7 +37,7 @@ for (const [version, ref] of Object.entries(versions)) {
   const dev = version === "main";
   const invoice = "examples/shop/services/billing/invoice.pr";
   const guides = {
-    api: billingGuide(read(invoice)),
+    api: billingGuide(read(invoice), dev),
     quickstart: `# Quickstart
 
 Write your first Parmanu program and compile it to a native executable.

@@ -61,6 +61,13 @@ try {
         if (p.id === "api") {
           assert.equal(await page.locator("article tbody tr").count(), 2);
           assert.match(await page.innerText("article"), /Total with fees/);
+          const command =
+            version === "main" ? "parmanu doc" : "parmanu.ps1 doc";
+          assert(
+            (await page.innerText("article")).includes(
+              command + " examples/shop --check",
+            ),
+          );
         }
       }
     }

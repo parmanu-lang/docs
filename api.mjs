@@ -1,6 +1,6 @@
 // Read the documented top-level function in the billing tutorial.
 // Fail the build if its signature or documentation no longer fits this example.
-export function billingGuide(source) {
+export function billingGuide(source, native = false) {
   const match = source.match(
     /\/\*\*([^]*?)\*\/\s*pub fn total\(([^)]*)\) -> int \{/,
   );
@@ -35,7 +35,11 @@ export function billingGuide(source) {
     "```parmanu\nio.println(billing.total(20, 2))\n```",
     "Two units at 20 each plus the flat fee of 2 produce **42**. The private fee helper stays out of the public API.",
     "## Check the comments",
-    "From the compiler checkout on Windows, run the following command in PowerShell.",
-    "```powershell\n.\\parmanu.ps1 doc examples/shop --check\n```",
+    native
+      ? "From the compiler checkout, validate the exported API and render a local copy. Choose a fresh HTML filename."
+      : "From the compiler checkout on Windows, run the following command in PowerShell.",
+    native
+      ? "```sh\nparmanu doc examples/shop --check\nparmanu doc examples/shop shop.html\n```"
+      : "```powershell\n.\\parmanu.ps1 doc examples/shop --check\n```",
   ].join("\n\n");
 }

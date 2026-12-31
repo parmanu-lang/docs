@@ -3,9 +3,10 @@ import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { build } from "esbuild";
 import { marked } from "marked";
 import { billingGuide } from "./api.mjs";
+import { libraryGuide } from "./library.mjs";
 
 const versions = {
-  main: "924a990a31a249ada93e6b6c4bbdd32c819e8f6f",
+  main: "4c0879707ea16b6ee396f10668b06e328740412d",
   "v0.1.0-dev": "v0.1.0-dev",
 };
 const pages = {
@@ -15,6 +16,7 @@ const pages = {
   language: "Language reference",
   ownership: "Ownership",
   packages: "Packages",
+  library: "Standard library",
   style: "Code style",
   documentation: "ParmanuDoc",
   api: "Example API reference",
@@ -37,6 +39,12 @@ for (const [version, ref] of Object.entries(versions)) {
   const dev = version === "main";
   const invoice = "examples/shop/services/billing/invoice.pr";
   const guides = {
+    library: libraryGuide(
+      read("native/expressions.pr"),
+      dev ? read("examples/text.pr") : hello,
+      read(dev ? "tests/text.txt" : "tests/hello.txt"),
+      dev,
+    ),
     api: billingGuide(read(invoice), dev),
     quickstart: `# Quickstart
 
@@ -117,11 +125,13 @@ The comment above add describes its result. See [ParmanuDoc](${link("documentati
       html,
       source:
         root +
-        (id === "api"
-          ? invoice
-          : guides[id]
-            ? "examples/hello.pr"
-            : "docs/" + id + ".md"),
+        (id === "library"
+          ? "native/expressions.pr"
+          : id === "api"
+            ? invoice
+            : guides[id]
+              ? "examples/hello.pr"
+              : "docs/" + id + ".md"),
     });
   }
   writeFileSync("dist/" + version + ".json", JSON.stringify(data));

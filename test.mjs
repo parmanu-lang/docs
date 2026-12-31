@@ -58,6 +58,17 @@ try {
           p.title,
         );
         assert(await page.locator("article h1").count());
+        if (p.id === "library") {
+          const content = await page.innerText("article");
+          assert.equal(content.includes("text.byte_len"), version === "main");
+          assert.equal(content.includes("io.read_text"), version === "main");
+          assert.equal(
+            await page.locator("article h3").count(),
+            version === "main" ? 11 : 0,
+          );
+          assert(!content.includes("io.store"));
+          assert(content.includes("io.println"));
+        }
         if (p.id === "api") {
           assert.equal(await page.locator("article tbody tr").count(), 2);
           assert.match(await page.innerText("article"), /Total with fees/);
@@ -87,7 +98,7 @@ try {
     await page.waitForSelector(".notice");
     assert.equal(await page.inputValue("select"), "v0.1.0-dev");
     console.log(
-      "Passed 24 pages, search, version switching, mobile navigation and deep links",
+      "Passed 26 pages, search, version switching, mobile navigation and deep links",
     );
   } finally {
     await browser.close();

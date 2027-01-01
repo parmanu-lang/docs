@@ -66,6 +66,10 @@ try {
             "owned-object-fields",
             "partial-moves",
             "conditional-moves",
+            "switch-ownership",
+            "loop-ownership",
+            "native-destructor-syntax-and-migration",
+            "recursive-boxed-fields",
             "returning-an-owned-field-by-reference",
           ]) {
             assert.equal(await page.locator("#" + id).count(), 1);
@@ -75,6 +79,10 @@ try {
             "owned_fields",
             "partial_moves",
             "conditional_moves",
+            "switch_moves",
+            "loop_moves",
+            "destruction",
+            "boxed",
           ]) {
             const link = page.locator(
               'article a[href$="/examples/' + example + '.pr"]',

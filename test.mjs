@@ -66,6 +66,9 @@ try {
           assert.equal(await page.locator("#mixing-integers-and-doubles").count(), 1);
           const mixed = page.locator('article a[href$="/examples/ffi/mixed.pr"]');
           assert.equal(await mixed.count(), 1);
+          const stack = page.locator('article a[href$="/examples/ffi/stack.pr"]');
+          assert.equal(await stack.count(), 1);
+          assert((await page.innerText("article")).includes("16-parameter limit"));
           const example = page.locator('article a[href$="/examples/ffi/math.pr"]');
           assert.equal(await example.count(), 1);
           const guide = await page.innerText("article");

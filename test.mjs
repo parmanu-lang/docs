@@ -77,6 +77,11 @@ try {
             "atomic-shared-ownership",
             "atomic-weak-references",
             "scoped-native-tasks",
+            "task-arguments",
+            "sharing-with-workers",
+            "moving-into-workers",
+            "integer-channels",
+            "a-fixed-worker-pool",
             "temporary-arguments",
             "returning-an-owned-field-by-reference",
           ]) {
@@ -98,6 +103,11 @@ try {
             "atomic",
             "atomic_weak",
             "tasks",
+            "task_args",
+            "task_shared",
+            "task_move",
+            "channels",
+            "worker_pool",
             "temporaries",
           ]) {
             const link = page.locator(

@@ -58,6 +58,15 @@ try {
           p.title,
         );
         assert(await page.locator("article h1").count());
+        if (p.id === "language" && version === "main") {
+          assert.equal(await page.locator("#calling-parmanu-from-c").count(), 1);
+          const example = page.locator('article a[href$="/examples/ffi/math.pr"]');
+          assert.equal(await example.count(), 1);
+          const guide = await page.innerText("article");
+          for (const target of ["linux-x64-obj", "linux-arm64-obj", "windows-x64-obj"]) {
+            assert(guide.includes(target));
+          }
+        }
         if (p.id === "ownership" && version === "main") {
           assert.equal(await page.locator("#conditional-branches").count(), 1);
           assert.equal(await page.locator("#arrays-and-slices").count(), 1);

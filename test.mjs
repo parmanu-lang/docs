@@ -72,6 +72,9 @@ try {
             "recursive-boxed-fields",
             "local-heap-ownership",
             "shared-local-ownership",
+            "shared-fields",
+            "weak-references",
+            "atomic-shared-ownership",
             "temporary-arguments",
             "returning-an-owned-field-by-reference",
           ]) {
@@ -88,6 +91,9 @@ try {
             "boxed",
             "heap",
             "shared",
+            "shared_fields",
+            "weak",
+            "atomic",
             "temporaries",
           ]) {
             const link = page.locator(

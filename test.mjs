@@ -90,6 +90,7 @@ try {
             "cooperative-cancellation",
             "iterating-over-a-channel",
             "boxed-worker-payloads",
+            "atomic-fields-in-workers",
             "a-fixed-worker-pool",
             "temporary-arguments",
             "returning-an-owned-field-by-reference",
@@ -128,6 +129,8 @@ try {
             "pending_moves",
             "worker_cleanup",
             "worker_methods",
+            "worker_arc",
+            "worker_weak",
             "worker_pool",
             "temporaries",
           ]) {

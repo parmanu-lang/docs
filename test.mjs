@@ -125,6 +125,9 @@ try {
             "cancellation",
             "channel_loop",
             "boxed_workers",
+            "pending_moves",
+            "worker_cleanup",
+            "worker_methods",
             "worker_pool",
             "temporaries",
           ]) {

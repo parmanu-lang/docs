@@ -76,6 +76,7 @@ try {
             "weak-references",
             "atomic-shared-ownership",
             "atomic-weak-references",
+            "scoped-native-tasks",
             "temporary-arguments",
             "returning-an-owned-field-by-reference",
           ]) {
@@ -96,6 +97,7 @@ try {
             "weak",
             "atomic",
             "atomic_weak",
+            "tasks",
             "temporaries",
           ]) {
             const link = page.locator(

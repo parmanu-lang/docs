@@ -70,6 +70,9 @@ try {
             "loop-ownership",
             "native-destructor-syntax-and-migration",
             "recursive-boxed-fields",
+            "local-heap-ownership",
+            "shared-local-ownership",
+            "temporary-arguments",
             "returning-an-owned-field-by-reference",
           ]) {
             assert.equal(await page.locator("#" + id).count(), 1);
@@ -83,6 +86,9 @@ try {
             "loop_moves",
             "destruction",
             "boxed",
+            "heap",
+            "shared",
+            "temporaries",
           ]) {
             const link = page.locator(
               'article a[href$="/examples/' + example + '.pr"]',

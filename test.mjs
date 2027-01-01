@@ -75,6 +75,7 @@ try {
             "shared-fields",
             "weak-references",
             "atomic-shared-ownership",
+            "atomic-weak-references",
             "temporary-arguments",
             "returning-an-owned-field-by-reference",
           ]) {
@@ -94,6 +95,7 @@ try {
             "shared_fields",
             "weak",
             "atomic",
+            "atomic_weak",
             "temporaries",
           ]) {
             const link = page.locator(

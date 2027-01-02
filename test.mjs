@@ -79,6 +79,11 @@ try {
           assert.equal(await slices.count(), 1);
           assert.equal(await page.locator("#linking-a-c-program").count(), 1);
           assert.equal(await page.locator("#calling-c-from-parmanu-main").count(), 1);
+          for (const id of ["linking-multiple-c-files", "linking-static-libraries", "configuring-the-linker"]) {
+            assert.equal(await page.locator("#" + id).count(), 1);
+          }
+          assert.equal(await page.locator('article a[href$="/examples/ffi/multiple.pr"]').count(), 1);
+          assert((await page.innerText("article")).includes("--link-dir . --link-lib measure"));
           assert.equal(await page.locator("#using-the-runtime-in-linked-programs").count(), 1);
           assert.equal(await page.locator('article a[href$="/examples/ffi/runtime.pr"]').count(), 1);
           assert((await page.innerText("article")).includes("योग: 52"));

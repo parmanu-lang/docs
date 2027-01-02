@@ -77,6 +77,15 @@ try {
           assert.equal(await page.locator("#borrowing-dynamic-c-buffers").count(), 1);
           const slices = page.locator('article a[href$="/examples/ffi/slices.pr"]');
           assert.equal(await slices.count(), 1);
+          for (const [section, example] of [
+            ["borrowing-c-structs", "records"],
+            ["passing-small-c-structs-by-value", "values"],
+            ["returning-small-c-structs", "results"],
+          ]) {
+            assert.equal(await page.locator("#" + section).count(), 1);
+            const link = page.locator('article a[href$="/examples/ffi/' + example + '.pr"]');
+            assert.equal(await link.count(), 1);
+          }
           assert((await page.innerText("article")).includes("16-parameter limit"));
           const example = page.locator('article a[href$="/examples/ffi/math.pr"]');
           assert.equal(await example.count(), 1);

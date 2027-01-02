@@ -62,7 +62,7 @@ try {
           assert.equal(await page.locator("#calling-parmanu-from-c").count(), 1);
           assert.equal(await page.locator("#calling-c-from-parmanu").count(), 1);
           const imports = page.locator('article a[href$="/examples/ffi/imports.pr"]');
-          assert.equal(await imports.count(), 1);
+          assert.equal(await imports.count(), 2);
           assert.equal(await page.locator("#mixing-integers-and-doubles").count(), 1);
           const mixed = page.locator('article a[href$="/examples/ffi/mixed.pr"]');
           assert.equal(await mixed.count(), 1);
@@ -77,6 +77,9 @@ try {
           assert.equal(await page.locator("#borrowing-dynamic-c-buffers").count(), 1);
           const slices = page.locator('article a[href$="/examples/ffi/slices.pr"]');
           assert.equal(await slices.count(), 1);
+          assert.equal(await page.locator("#linking-a-c-program").count(), 1);
+          assert((await page.innerText("article")).includes("--link tests/ffi/imports.c"));
+          assert.equal(await page.locator('article a[href$="/tests/ffi/imports.c"]').count(), 1);
           for (const [section, example] of [
             ["borrowing-c-structs", "records"],
             ["passing-small-c-structs-by-value", "values"],

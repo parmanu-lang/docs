@@ -79,6 +79,9 @@ try {
           assert.equal(await slices.count(), 1);
           assert.equal(await page.locator("#linking-a-c-program").count(), 1);
           assert.equal(await page.locator("#calling-c-from-parmanu-main").count(), 1);
+          assert.equal(await page.locator("#using-the-runtime-in-linked-programs").count(), 1);
+          assert.equal(await page.locator('article a[href$="/examples/ffi/runtime.pr"]').count(), 1);
+          assert((await page.innerText("article")).includes("योग: 52"));
           assert.equal(await page.locator('article a[href$="/examples/ffi/entry.pr"]').count(), 1);
           assert.equal(await page.locator('article a[href$="/tests/ffi/entry.c"]').count(), 1);
           assert((await page.innerText("article")).includes("--link tests/ffi/imports.c"));

@@ -74,6 +74,9 @@ try {
           assert.equal(await page.locator("#borrowing-fixed-c-buffers").count(), 1);
           const buffers = page.locator('article a[href$="/examples/ffi/buffers.pr"]');
           assert.equal(await buffers.count(), 1);
+          assert.equal(await page.locator("#borrowing-dynamic-c-buffers").count(), 1);
+          const slices = page.locator('article a[href$="/examples/ffi/slices.pr"]');
+          assert.equal(await slices.count(), 1);
           assert((await page.innerText("article")).includes("16-parameter limit"));
           const example = page.locator('article a[href$="/examples/ffi/math.pr"]');
           assert.equal(await example.count(), 1);

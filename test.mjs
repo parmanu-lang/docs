@@ -83,7 +83,20 @@ try {
           assert.equal(await page.locator('article a[href$="/examples/ffi/runtime.pr"]').count(), 1);
           assert((await page.innerText("article")).includes("योग: 52"));
           assert.equal(await page.locator('article a[href$="/examples/ffi/entry.pr"]').count(), 1);
-          assert.equal(await page.locator('article a[href$="/tests/ffi/entry.c"]').count(), 1);
+          assert.equal(await page.locator('article a[href$="/tests/ffi/entry.c"]').count(), 2);
+          for (const [section, source] of [
+            ["linking-a-package-directory", "meter/main"],
+            ["c-procedures", "procedures"],
+            ["lending-integer-arrays-to-c", "arrays"],
+          ]) {
+            assert.equal(await page.locator("#" + section).count(), 1);
+            const code = page.locator('article a[href$="/examples/ffi/' + source + '.pr"]');
+            assert.equal(await code.count(), 1);
+          }
+          for (const helper of ["procedures", "arrays"]) {
+            const code = page.locator('article a[href$="/tests/ffi/' + helper + '.c"]');
+            assert.equal(await code.count(), 1);
+          }
           assert((await page.innerText("article")).includes("--link tests/ffi/imports.c"));
           assert.equal(await page.locator('article a[href$="/tests/ffi/imports.c"]').count(), 1);
           for (const [section, example] of [
